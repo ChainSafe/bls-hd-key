@@ -12,9 +12,10 @@ export function pathToIndices(path: string, coinType: number | null = ETH2_COIN_
   if (components[0] !== "m") throw new Error("root should be \"m\" - root of tree");
   // remove "m"
   components.shift();
-  // parse levels
-  const indices = components.map((level) => Number.parseInt(level));
-  if (indices.some(Number.isNaN)) throw new Error("every level must be a number (except the master node)");
+  // parse levels: each level must be a non-negative decimal integer
+  if (!components.every((level) => /^[0-9]+$/.test(level)))
+    throw new Error("every level must be a number (except the master node)");
+  const indices = components.map((level) => Number.parseInt(level, 10));
   if (!indices.every((i) => i >= 0 && i < 4294967296))
     throw new Error("every level must be within bounds 0 <= i < 2**32");
   if (indices[0] !== 12381) throw new Error("purpose should be '12381' - bls12-381");

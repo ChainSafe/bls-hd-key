@@ -13,6 +13,13 @@ describe("utils", function () {
       expect(() => pathToIndices("m/12381/3600/0")).to.throw();
       expect(() => pathToIndices("m/12381/600/0/0", 60)).to.throw();
       expect(() => pathToIndices("m/12381/3600/1/12010124124124124124124124124")).to.throw();
+      expect(() => pathToIndices("m/12381/3600/0x10/0")).to.throw();
+      expect(() => pathToIndices("m/12381/3600/12abc/0")).to.throw();
+      expect(() => pathToIndices("m/12381/3600/1e3/0")).to.throw();
+      expect(() => pathToIndices("m/12381/3600/ 1/0")).to.throw();
+      expect(() => pathToIndices("m/12381/3600/+1/0")).to.throw();
+      expect(() => pathToIndices("m/12381/3600/-0/0")).to.throw();
+      expect(() => pathToIndices("m/12381/3600//0")).to.throw();
     });
 
     it("should be valid", function () {
@@ -20,6 +27,7 @@ describe("utils", function () {
       expect(() => pathToIndices("m/12381/3600/0/0/0")).to.not.throw();
       expect(() => pathToIndices("m/12381/60/0/0", null)).to.not.throw();
       expect(() => pathToIndices("m/12381/600/0/0", 600)).to.not.throw();
+      expect(() => pathToIndices("m/12381/3600/4294967295/0")).to.not.throw();
     });
 
   });
